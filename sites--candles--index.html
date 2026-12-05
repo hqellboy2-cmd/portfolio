@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихий воск — свечи ручной работы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: editorial shop — warm paper, serif display, photo-led hero, product shelf */
+  :root{
+    --paper:#F6EFE6; --paper-2:#EFE4D6; --ink:#33261D; --muted:#7A6656; --gold:#A87B3A; --gold-soft:#E9D7BC; --line:#E2D3C0;
+    --serif:"Lora", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  img{display:block; max-width:100%}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1180px; margin-inline:auto; padding-inline:max(20px, env(safe-area-inset-left,0px))}
+  .eyebrow{font:600 12px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
+  h1,h2,h3{font-family:var(--serif); font-weight:500; letter-spacing:-.01em; text-wrap:balance}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:16px 28px; border-radius:999px; font:600 15px/1 var(--sans); cursor:pointer; border:0; transition:transform .15s, background .2s}
+  .btn.dark{background:var(--ink); color:var(--paper)} .btn.dark:hover{background:#4A382B}
+  .btn.line{border:1.5px solid var(--ink); background:transparent; color:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+  header{position:absolute; inset:0 0 auto; z-index:5}
+  .nav{display:flex; align-items:center; gap:28px; height:84px; color:#FFF6EA}
+  .logo{font:600 22px/1 var(--serif); letter-spacing:.01em}
+  .logo i{font-style:italic; font-weight:400}
+  .nav .sp{flex:1}
+  .nav a.l{font:500 14px/1 var(--sans); opacity:.9}
+  .nav .cart{border:1.5px solid rgba(255,246,234,.6); border-radius:999px; padding:10px 18px; font:600 14px/1 var(--sans)}
+
+  .hero{position:relative; min-height:760px; display:flex; align-items:flex-end; color:#FFF6EA; overflow:hidden}
+  .hero img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 62%}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(40,26,16,.55) 0%, rgba(40,26,16,.05) 35%, rgba(40,26,16,.15) 60%, rgba(40,26,16,.75) 100%)}
+  .hero .in{position:relative; z-index:2; padding-block:0 72px; display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:end}
+  .hero h1{font-size:clamp(46px,6.4vw,84px); line-height:1.02}
+  .hero h1 em{font-style:italic; color:#F2D6A8}
+  .hero p{font-size:18px; max-width:44ch; opacity:.92; margin-top:18px}
+  .hero .cta{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap}
+  .hero .btn.dark{background:#FFF6EA; color:var(--ink)}
+  .hero .btn.line{border-color:rgba(255,246,234,.7); color:#FFF6EA}
+  .hero .facts{display:grid; gap:14px; justify-self:end}
+  .fact{background:rgba(255,246,234,.14); border:1px solid rgba(255,246,234,.35); backdrop-filter:blur(10px); border-radius:18px; padding:16px 20px; min-width:240px}
+  .fact b{font:500 30px/1 var(--serif); display:block} .fact span{font-size:14px; opacity:.85}
+
+  section{padding-block:clamp(64px,9vw,112px)}
+  .head{display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:40px; flex-wrap:wrap}
+  .head h2{font-size:clamp(34px,4.4vw,54px); line-height:1.05; margin-top:12px}
+  .head p{max-width:40ch; color:var(--muted)}
+
+  .shelf{display:grid; grid-template-columns:repeat(4,1fr); gap:22px}
+  .prod{background:#FFFBF5; border-radius:22px; overflow:hidden; border:1px solid var(--line); display:flex; flex-direction:column}
+  .prod .ph{aspect-ratio:4/5; overflow:hidden; background:var(--paper-2)}
+  .prod .ph img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
+  .prod:hover .ph img{transform:scale(1.04)}
+  .prod .bd{padding:18px 20px 20px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .prod h3{font-size:24px}
+  .prod .ds{color:var(--muted); font-size:14px; flex:1}
+  .prod .row{display:flex; justify-content:space-between; align-items:center; margin-top:10px}
+  .prod .pr{font:600 18px/1 var(--sans)}
+  .add{width:42px; height:42px; border-radius:50%; border:1.5px solid var(--ink); background:transparent; font-size:22px; line-height:1; cursor:pointer; color:var(--ink)}
+  .add.on{background:var(--ink); color:var(--paper)}
+
+  .why{background:var(--paper-2)}
+  .why .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .w{padding:30px 28px; border-radius:22px; background:#FFFBF5; border:1px solid var(--line)}
+  .w .n{font:italic 400 44px/1 var(--serif); color:var(--gold)}
+  .w h3{font-size:26px; margin-top:16px}
+  .w p{color:var(--muted); margin-top:8px; font-size:15px}
+
+  .gift{display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:28px; overflow:hidden; background:var(--ink); color:var(--paper)}
+  .gift .ph img{width:100%; height:100%; object-fit:cover; min-height:420px}
+  .gift .tx{padding:clamp(32px,5vw,64px); display:flex; flex-direction:column; justify-content:center; gap:18px}
+  .gift h2{font-size:clamp(34px,4vw,50px); line-height:1.05}
+  .gift h2 em{color:#F2D6A8}
+  .gift ul{list-style:none; display:grid; gap:10px; color:#E8DACB}
+  .gift li{padding-left:26px; position:relative}
+  .gift li::before{content:"✦"; position:absolute; left:0; color:#F2D6A8}
+  .gift .price{font:500 40px/1 var(--serif)} .gift .price s{font-size:22px; opacity:.55; margin-left:10px}
+  .gift .btn{align-self:flex-start; background:#F2D6A8; color:var(--ink)}
+
+  .care .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:c}
+  .care .st{border-top:1.5px solid var(--ink); padding-top:20px}
+  .care .st::before{counter-increment:c; content:"0" counter(c); font:600 13px/1 var(--sans); letter-spacing:.2em; color:var(--gold)}
+  .care .st h3{font-size:22px; margin-top:12px}
+  .care .st p{color:var(--muted); font-size:15px; margin-top:6px}
+
+  .faq details{border-bottom:1px solid var(--line); padding-block:20px}
+  .faq summary{cursor:pointer; list-style:none; font:500 22px/1.3 var(--serif); display:flex; justify-content:space-between; gap:20px}
+  .faq summary::after{content:"+"; font:400 28px/1 var(--sans); color:var(--gold)}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted); margin-top:10px; max-width:70ch}
+
+  footer{background:var(--ink); color:#D9C9B6; padding-block:48px}
+  footer .in{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:center}
+  footer .logo{color:var(--paper)}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,120px); background:var(--ink); color:var(--paper); padding:14px 22px; border-radius:999px; font:600 14px/1 var(--sans); transition:transform .3s, opacity .3s; z-index:20; opacity:0; pointer-events:none}
+  .toast.show{transform:translate(-50%,0); opacity:1}
+
+  @media (max-width:900px){
+    .hero .in{grid-template-columns:1fr} .hero .facts{justify-self:start; grid-template-columns:1fr 1fr}
+    .shelf{grid-template-columns:1fr 1fr} .why .grid{grid-template-columns:1fr} .gift{grid-template-columns:1fr}
+    .care .steps{grid-template-columns:1fr 1fr} .nav a.l{display:none}
+  }
+  @media (max-width:520px){ .shelf{grid-template-columns:1fr} .care .steps{grid-template-columns:1fr} .hero .facts{grid-template-columns:1fr} .fact{min-width:0} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Тихий <i>воск</i></a><span class="sp"></span>
+  <a class="l" href="#shop">Коллекция</a><a class="l" href="#gift">Наборы</a><a class="l" href="#care">Уход</a><a class="l" href="#faq">Вопросы</a>
+  <a class="cart" href="#shop">Корзина · <span id="cnt">0</span></a>
+</div></header>
+
+<section class="hero" style="padding:0">
+  <img src="sites--assets--candles_main.jpg" alt="Свечи ручной работы на полке">
+  <div class="wrap in">
+    <div>
+      <span class="eyebrow" style="color:#F2D6A8">Свечи ручной работы</span>
+      <h1 style="margin-top:16px">Свет, который делает дом <em>тёплым</em></h1>
+      <p>Скульптурные свечи из воска, отлитые вручную небольшими партиями. Красивы на полке, даже когда не горят.</p>
+      <div class="cta"><a class="btn dark" href="#shop">Выбрать свечу</a><a class="btn line" href="#gift">Подарочный набор</a></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>5 форм</b><span>в коллекции</span></div>
+      <div class="fact"><b>Ручной</b><span>декор поталью</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Коллекция</span><h2>Выберите свою форму</h2></div><p>Каждая свеча отливается вручную, поэтому рельеф немного отличается от фото — это часть характера.</p></div>
+  <div class="shelf">
+    <article class="prod"><div class="ph"><img src="sites--assets--cw.jpg" alt="Свеча Волна"></div><div class="bd"><h3>Волна</h3><p class="ds">Скульптурный рельеф, как застывшее движение</p><div class="row"><span class="pr">1 290 ₽</span><button class="add" aria-label="Добавить Волну в корзину">+</button></div></div></article>
+    <article class="prod"><div class="ph"><img src="sites--assets--cs.jpg" alt="Свеча Спираль"></div><div class="bd"><h3>Спираль</h3><p class="ds">Мягкие закрученные грани</p><div class="row"><span class="pr">990 ₽</span><button class="add" aria-label="Добавить Спираль в корзину">+</button></div></div></article>
+    <article class="prod"><div class="ph"><img src="sites--assets--cc.jpg" alt="Свеча Колонна" style="object-position:center 30%"></div><div class="bd"><h3>Колонна</h3><p class="ds">Высокая форма со строгими рёбрами</p><div class="row"><span class="pr">1 190 ₽</span><button class="add" aria-label="Добавить Колонну в корзину">+</button></div></div></article>
+    <article class="prod"><div class="ph"><img src="sites--assets--cg.jpg" alt="Свеча Золото" style="object-position:center 40%"></div><div class="bd"><h3>Золото</h3><p class="ds">Колонна с ручным декором поталью</p><div class="row"><span class="pr">1 490 ₽</span><button class="add" aria-label="Добавить Золото в корзину">+</button></div></div></article>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Почему мы</span><h2>Маленькая мастерская, большое внимание</h2></div></div>
+  <div class="grid">
+    <div class="w"><span class="n">i</span><h3>Ручная заливка</h3><p>Каждую свечу заливаем и достаём из формы вручную, проверяем рельеф и фитиль.</p></div>
+    <div class="w"><span class="n">ii</span><h3>Декор, который не повторяется</h3><p>Поталь ложится по-разному, поэтому двух одинаковых «Золотых» не бывает.</p></div>
+    <div class="w"><span class="n">iii</span><h3>Упаковка в подарок</h3><p>Каждая свеча — в коробке с бумажным наполнителем. Можно сразу дарить.</p></div>
+  </div>
+</div></section>
+
+<section id="gift"><div class="wrap">
+  <div class="gift">
+    <div class="ph"><img src="sites--assets--candles_main.jpg" alt="Подарочный набор из пяти свечей" style="object-position:center 75%"></div>
+    <div class="tx">
+      <span class="eyebrow" style="color:#F2D6A8">Подарочный набор</span>
+      <h2>Вся коллекция <em>в одной коробке</em></h2>
+      <ul><li>5 свечей разных форм</li><li>Коробка с лентой и открыткой</li><li>Можно добавить пожелание от руки</li></ul>
+      <div class="price">4 990 ₽<s>5 950 ₽</s></div>
+      <button class="btn add-set">Заказать набор</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="care" id="care"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Уход</span><h2>Чтобы свеча горела красиво</h2></div></div>
+  <div class="steps">
+    <div class="st"><h3>Первый раз — дольше</h3><p>Дайте воску расплавиться по всей ширине, чтобы не было «колодца».</p></div>
+    <div class="st"><h3>Подрезайте фитиль</h3><p>Перед зажиганием оставляйте около 5 мм — пламя будет ровным.</p></div>
+    <div class="st"><h3>Без сквозняка</h3><p>На сквозняке свеча коптит и прогорает неровно.</p></div>
+    <div class="st"><h3>Не оставляйте без присмотра</h3><p>Гасите свечу, когда выходите из комнаты.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap" style="max-width:860px">
+  <div class="head"><div><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2></div></div>
+  <details open><summary>Сколько идёт доставка?</summary><p>Отправляем в течение 1–2 дней после заказа. Срок доставки зависит от города и службы.</p></details>
+  <details><summary>Можно ли выбрать цвет?</summary><p>Да, кроме молочного делаем свечи в бежевом и графитовом. Напишите цвет в комментарии к заказу.</p></details>
+  <details><summary>Есть ли аромат?</summary><p>Базовая коллекция без аромата — свечи для интерьера. Ароматную версию можно заказать отдельно.</p></details>
+</div></section>
+
+<footer><div class="wrap in"><span class="logo">Тихий <i>воск</i></span><span>Концепт-проект лендинга · данные вымышлены</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var cnt=0, el=document.getElementById('cnt'), t=document.getElementById('toast'), tm;
+  function toast(m){ t.textContent=m; t.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){t.classList.remove('show')},1800); }
+  document.querySelectorAll('.add').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.classList.toggle('on'); cnt+=on?1:-1; el.textContent=cnt; b.textContent=on?'✓':'+';
+      toast(on?'Добавлено в корзину':'Убрано из корзины');
+    });
+  });
+  document.querySelector('.add-set').addEventListener('click',function(){ cnt+=5; el.textContent=cnt; toast('Набор добавлен в корзину'); });
+})();
+</script>
+</body>
+</html>
+

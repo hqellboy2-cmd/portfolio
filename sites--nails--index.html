@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavanda — студия маникюра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+  /* Layout: soft beauty — lavender gradients, rounded glass widget, booking flow is the hero */
+  :root{
+    --bg:#F7F3FC; --card:#FFFFFF; --ink:#24183A; --muted:#75698A; --line:#E7DFF2;
+    --lav:#7B4FD0; --lav-2:#A685F0; --lav-soft:#ECE4FA; --pink:#F2C6DA;
+    --d:"Inter Display","Inter",system-ui,sans-serif; --t:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg); color:var(--ink); font:16px/1.6 var(--t); -webkit-font-smoothing:antialiased}
+  img{display:block; max-width:100%}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1180px; margin-inline:auto; padding-inline:max(20px, env(safe-area-inset-left,0px))}
+  h1,h2,h3{font-family:var(--d); letter-spacing:-.035em; text-wrap:balance}
+  .ey{display:inline-flex; gap:8px; align-items:center; font:700 12px/1 var(--t); letter-spacing:.18em; text-transform:uppercase; color:var(--lav)}
+  .ey::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--lav)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 26px; border-radius:16px; font:700 15px/1 var(--t); border:0; cursor:pointer; transition:transform .15s, background .2s}
+  .btn.p{background:var(--lav); color:#fff} .btn.p:hover{background:#6A3FC0}
+  .btn.p:disabled{background:#CBBDE8; cursor:not-allowed}
+  .btn.s{background:#fff; color:var(--ink); border:1.5px solid var(--line)}
+  .btn:focus-visible, button:focus-visible{outline:2px solid var(--lav); outline-offset:3px}
+
+  .nav{display:flex; align-items:center; gap:28px; height:80px}
+  .logo{font:900 24px/1 var(--d); letter-spacing:.04em; color:var(--ink)}
+  .logo span{color:var(--lav)}
+  .nav .sp{flex:1} .nav a.l{font:600 14px/1 var(--t); color:var(--muted)}
+
+  .hero{position:relative; overflow:hidden; padding-block:30px 90px}
+  .hero::before{content:""; position:absolute; width:720px; height:720px; right:-160px; top:-200px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #DCCBFA, #B293EE 55%, rgba(178,147,238,0) 72%); z-index:0}
+  .hero::after{content:""; position:absolute; width:380px; height:380px; left:-140px; bottom:-120px; border-radius:50%; background:radial-gradient(circle, var(--pink), rgba(242,198,218,0) 70%); z-index:0}
+  .hero .in{position:relative; z-index:1; display:grid; grid-template-columns:1fr 470px; gap:50px; align-items:center}
+  .hero h1{font-size:clamp(48px,6.6vw,88px); font-weight:900; line-height:.94; text-transform:uppercase}
+  .hero h1 span{color:var(--lav)}
+  .hero p{color:var(--muted); font-size:19px; max-width:40ch; margin-top:20px}
+  .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+  .chip{background:rgba(255,255,255,.75); border:1px solid var(--line); border-radius:999px; padding:10px 16px; font:600 14px/1 var(--t)}
+
+  /* booking widget */
+  .bk{background:rgba(255,255,255,.88); backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,.9); border-radius:28px; padding:26px; box-shadow:0 30px 60px rgba(80,40,140,.16)}
+  .bk h3{font-size:24px; font-weight:800}
+  .stepper{display:flex; gap:6px; margin:14px 0 18px}
+  .stepper i{flex:1; height:5px; border-radius:9px; background:var(--lav-soft)}
+  .stepper i.on{background:var(--lav)}
+  .bk .lbl{font:700 12px/1 var(--t); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:16px 0 10px}
+  .svcs{display:grid; gap:8px}
+  .sv{display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; padding:14px 16px; border-radius:14px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font:600 15px/1.2 var(--t); color:var(--ink)}
+  .sv small{display:block; color:var(--muted); font-weight:500; font-size:13px; margin-top:3px}
+  .sv b{font-weight:800; white-space:nowrap}
+  .sv.on{border-color:var(--lav); background:var(--lav-soft)}
+  .days, .times{display:grid; grid-template-columns:repeat(5,1fr); gap:8px}
+  .times{grid-template-columns:repeat(4,1fr)}
+  .dy, .tm{padding:10px 4px; border-radius:12px; border:1.5px solid var(--line); background:#fff; cursor:pointer; text-align:center; font:700 15px/1.1 var(--t); color:var(--ink)}
+  .dy small{display:block; font:600 11px/1 var(--t); color:var(--muted); text-transform:uppercase; margin-bottom:4px}
+  .dy.on, .tm.on{background:var(--lav); border-color:var(--lav); color:#fff}
+  .dy.on small{color:#E6DCFA}
+  .tm:disabled{color:#C9C0D6; text-decoration:line-through; cursor:not-allowed; background:#FAF8FD}
+  .sum{margin-top:18px; padding:14px 16px; border-radius:14px; background:var(--bg); font-size:14px; color:var(--muted); min-height:48px}
+  .sum b{color:var(--ink)}
+  .bk .btn{width:100%; margin-top:14px}
+
+  section{padding-block:clamp(64px,8vw,100px)}
+  .head{display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:36px; flex-wrap:wrap}
+  .head h2{font-size:clamp(38px,5vw,62px); font-weight:900; text-transform:uppercase; line-height:.95; margin-top:14px}
+  .head p{color:var(--muted); max-width:38ch}
+
+  .tabs{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:16px; padding:5px; gap:4px; margin-bottom:22px}
+  .tabs button{border:0; background:transparent; padding:12px 18px; border-radius:12px; font:700 14px/1 var(--t); cursor:pointer; color:var(--muted)}
+  .tabs button.on{background:var(--ink); color:#fff}
+  .price{background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden}
+  .pr-row{display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center; padding:20px 26px; border-bottom:1px solid var(--line)}
+  .pr-row:last-child{border-bottom:0}
+  .pr-row b{font:700 17px/1.3 var(--t)} .pr-row span{display:block; color:var(--muted); font-size:14px}
+  .pr-row em{font-style:normal; color:var(--muted); font-size:14px; white-space:nowrap}
+  .pr-row strong{font:800 20px/1 var(--d); white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  .why{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .w{background:#fff; border:1px solid var(--line); border-radius:24px; padding:26px 22px}
+  .w .ic{width:50px; height:50px; border-radius:16px; background:var(--lav-soft); color:var(--lav); display:grid; place-items:center}
+  .w .ic svg{width:26px; height:26px} .w .ic svg *{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+  .w h3{font-size:22px; font-weight:800; margin-top:16px}
+  .w p{color:var(--muted); font-size:15px; margin-top:6px}
+
+  .app{background:var(--ink); color:#fff; border-radius:34px; padding:clamp(30px,5vw,60px); display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; overflow:hidden; position:relative}
+  .app::before{content:""; position:absolute; right:-80px; top:-80px; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(166,133,240,.55), rgba(166,133,240,0) 70%)}
+  .app h2{font-size:clamp(34px,4.6vw,56px); font-weight:900; text-transform:uppercase; line-height:.95}
+  .app h2 span{color:var(--lav-2)}
+  .app p{color:#C8BEDB; margin-top:16px; max-width:40ch}
+  .app ul{list-style:none; display:grid; gap:10px; margin-top:22px}
+  .app li{display:flex; gap:12px; align-items:center} .app li::before{content:"✓"; width:26px; height:26px; border-radius:50%; background:var(--lav); display:grid; place-items:center; font-size:13px; font-weight:800; flex:none}
+  .phone{position:relative; width:250px; border:9px solid #0C0816; border-radius:38px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); transform:rotate(4deg)}
+
+  .contact{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .c{background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px}
+  .c h3{font-size:24px; font-weight:800}
+  .c p{color:var(--muted); margin-top:8px}
+  .hours{display:grid; grid-template-columns:auto 1fr; gap:6px 24px; margin-top:12px; font-variant-numeric:tabular-nums}
+  .hours span:nth-child(odd){color:var(--muted)}
+  .map{border-radius:24px; min-height:220px; background:
+      linear-gradient(90deg, transparent 48%, #fff 48% 52%, transparent 52%) 0 0/120px 120px,
+      linear-gradient(0deg, transparent 48%, #fff 48% 52%, transparent 52%) 0 0/120px 120px, #E4DCF3; position:relative}
+  .map::after{content:""; position:absolute; left:50%; top:50%; width:34px; height:34px; border-radius:50% 50% 50% 0; background:var(--lav); transform:translate(-50%,-70%) rotate(-45deg); box-shadow:0 0 0 8px rgba(123,79,208,.2)}
+
+  footer{padding-block:34px; color:var(--muted); font-size:14px; border-top:1px solid var(--line)}
+  footer .in{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+
+  @media (max-width:980px){ .hero .in{grid-template-columns:1fr} .why{grid-template-columns:1fr 1fr} .app{grid-template-columns:1fr} .phone{margin-inline:auto} .contact{grid-template-columns:1fr} .nav a.l{display:none} }
+  @media (max-width:520px){ .why{grid-template-columns:1fr} .pr-row{grid-template-columns:1fr auto; gap:8px 16px} .pr-row em{grid-column:1} .days{grid-template-columns:repeat(5,1fr)} .bk{padding:20px} .times{grid-template-columns:repeat(3,1fr)} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+  <g id="shield"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></g>
+  <g id="drop"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></g>
+  <g id="cup"><path d="M4 8h12v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/></g>
+</defs></svg>
+
+<div class="wrap nav">
+  <a class="logo" href="#">LAVAN<span>DA</span></a><span class="sp"></span>
+  <a class="l" href="#price">Цены</a><a class="l" href="#why">О студии</a><a class="l" href="#contact">Контакты</a>
+  <a class="btn p" href="#bk" style="padding:12px 18px">Записаться</a>
+</div>
+
+<section class="hero" style="padding-top:20px"><div class="wrap in">
+  <div>
+    <span class="ey">Студия маникюра</span>
+    <h1 style="margin-top:18px">Маникюр, который <span>держится</span></h1>
+    <p>Аккуратное покрытие до трёх недель, стерильные инструменты и запись онлайн за минуту — без звонков и переписки.</p>
+    <div class="chips"><span class="chip">до 3 недель носки</span><span class="chip">стерильно</span><span class="chip">запись 24/7</span></div>
+  </div>
+
+  <div class="bk" id="bk">
+    <h3>Онлайн-запись</h3>
+    <div class="stepper"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+    <div class="lbl">Услуга</div>
+    <div class="svcs" id="svcs"></div>
+    <div class="lbl">День</div>
+    <div class="days" id="days"></div>
+    <div class="lbl">Время</div>
+    <div class="times" id="times"></div>
+    <div class="sum" id="sum" role="status" aria-live="polite">Выберите услугу, день и время</div>
+    <button class="btn p" id="go" disabled>Записаться</button>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="head"><div><span class="ey">Прайс</span><h2>Цены</h2></div><p>Цена фиксированная: называем её до начала работы и не добавляем ничего сверху.</p></div>
+  <div class="tabs" role="tablist" aria-label="Категория"><button class="on" data-t="m">Маникюр</button><button data-t="p">Педикюр</button><button data-t="d">Дизайн</button></div>
+  <div class="price" id="plist"></div>
+</div></section>
+
+<section id="why" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="ey">О студии</span><h2>Почему у нас</h2></div></div>
+  <div class="why">
+    <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><use href="#shield"/></svg></div><h3>Стерильно</h3><p>Инструменты в крафт-пакетах, открываем при вас.</p></div>
+    <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><use href="#drop"/></svg></div><h3>Носится долго</h3><p>Покрытие держится до трёх недель без сколов.</p></div>
+    <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><use href="#clock"/></svg></div><h3>Без опозданий</h3><p>Запись по времени: не ждёте в коридоре.</p></div>
+    <div class="w"><div class="ic"><svg viewBox="0 0 24 24"><use href="#cup"/></svg></div><h3>Уютно</h3><p>Кофе, плед и сериал на выбор, пока делаем маникюр.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="app">
+    <div>
+      <span class="ey" style="color:var(--lav-2)">Приложение</span>
+      <h2 style="margin-top:14px">Запись <span>в одно касание</span></h2>
+      <p>Своё приложение студии ставится на телефон с сайта. Можно перенести или отменить запись без звонка.</p>
+      <ul><li>Все свободные окна мастера</li><li>Напоминание за день до визита</li><li>История ваших записей</li></ul>
+    </div>
+    <div class="phone"><img src="sites--assets--salon-app.jpg" alt="Экран приложения записи студии"></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="ey">Контакты</span><h2>Где мы</h2></div></div>
+  <div class="contact">
+    <div class="c">
+      <h3>ул. Сиреневая, 12</h3>
+      <p>Вход со двора, второй этаж. Рядом парковка.</p>
+      <div class="hours"><span>Пн–Пт</span><span>10:00–21:00</span><span>Сб–Вс</span><span>11:00–19:00</span></div>
+      <a class="btn p" href="#bk" style="margin-top:20px">Записаться онлайн</a>
+    </div>
+    <div class="map" role="img" aria-label="Схема расположения студии"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap in"><span class="logo">LAVAN<span>DA</span></span><span>Концепт-проект лендинга · адрес и цены вымышлены</span></div></footer>
+
+<script>
+(function(){
+  var SV=[['Маникюр с покрытием','Аппаратный, гель-лак',2500,'2 ч'],['Маникюр без покрытия','Обработка и форма',1400,'1 ч'],['Наращивание','Гель, любая длина',3500,'2,5 ч']];
+  var st={s:null,d:null,t:null};
+  var svcs=document.getElementById('svcs'), days=document.getElementById('days'), times=document.getElementById('times'), sum=document.getElementById('sum'), go=document.getElementById('go');
+  function nf(n){return n.toLocaleString('ru-RU')}
+  SV.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.className='sv'; b.innerHTML='<span>'+s[0]+'<small>'+s[1]+' · '+s[3]+'</small></span><b>'+nf(s[2])+' ₽</b>'; b.onclick=function(){st.s=i; pick(svcs,b); upd()}; svcs.appendChild(b); });
+  var wd=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'], base=new Date(2026,9,29);
+  for(var i=0;i<5;i++){ (function(i){ var d=new Date(base); d.setDate(base.getDate()+i); var b=document.createElement('button'); b.type='button'; b.className='dy'; b.innerHTML='<small>'+wd[d.getDay()]+'</small>'+d.getDate(); b.dataset.l=wd[d.getDay()]+', '+d.getDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()]; b.onclick=function(){st.d=b.dataset.l; st.t=null; pick(days,b); slots(i); upd()}; days.appendChild(b); })(i); }
+  var T=['10:00','11:30','13:00','14:30','16:00','17:30','19:00','20:30'];
+  function slots(seed){ times.innerHTML=''; T.forEach(function(t,k){ var b=document.createElement('button'); b.type='button'; b.className='tm'; b.textContent=t; if((k+seed)%3===0) b.disabled=true; b.onclick=function(){st.t=t; pick(times,b); upd()}; times.appendChild(b); }); }
+  slots(0);
+  function pick(box,b){ box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)}); }
+  function upd(){
+    var n=(st.s!==null)+(st.d!==null)+(st.t!==null);
+    ['s1','s2','s3'].forEach(function(id,k){ document.getElementById(id).classList.toggle('on', k<Math.max(1,n)); });
+    if(st.s===null){ sum.textContent='Выберите услугу, день и время'; }
+    else { var s=SV[st.s]; sum.innerHTML='<b>'+s[0]+'</b> · '+nf(s[2])+' ₽'+(st.d?'<br>'+st.d:'')+(st.t?' в <b>'+st.t+'</b>':''); }
+    go.disabled = n<3;
+  }
+  go.onclick=function(){ sum.innerHTML='<b>Готово!</b> Это демо-запись концепта: на реальном сайте здесь подтверждается визит.'; go.disabled=true; };
+  var P={m:[['Маникюр с покрытием','Аппаратный, гель-лак','2 ч','2 500 ₽'],['Маникюр без покрытия','Обработка, форма, уход','1 ч','1 400 ₽'],['Укрепление гелем','Под покрытие','2,5 ч','2 900 ₽'],['Наращивание','Любая длина и форма','2,5 ч','3 500 ₽']],
+         p:[['Педикюр с покрытием','Аппаратный, гель-лак','2 ч','3 200 ₽'],['Педикюр без покрытия','Стопы и пальцы','1,5 ч','2 400 ₽'],['SMART-педикюр','Диск и мягкая обработка','1,5 ч','2 700 ₽']],
+         d:[['Френч','На все ногти','+30 мин','500 ₽'],['Рисунок','За один ноготь','+10 мин','150 ₽'],['Стразы и фольга','За один ноготь','+10 мин','100 ₽']]};
+  var pl=document.getElementById('plist');
+  function show(k){ document.querySelectorAll('.tabs button').forEach(function(b){ var on=b.dataset.t===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); }); pl.innerHTML=P[k].map(function(r){ return '<div class="pr-row"><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><em>'+r[2]+'</em><strong>'+r[3]+'</strong></div>'; }).join(''); }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('role','tab'); b.onclick=function(){show(b.dataset.t)}; });
+  show('m');
+  svcs.firstChild.click(); days.firstChild.click(); times.children[1].click();
+})();
+</script>
+</body>
+</html>
+

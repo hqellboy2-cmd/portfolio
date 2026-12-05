@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Психолог Мира Ланская — консультации онлайн и очно</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: quiet editorial — warm linen, sage and clay, soft organic shapes instead of stock photos */
+  :root{
+    --bg:#F4F1EB; --card:#FBF9F5; --ink:#25302A; --muted:#66706A; --line:#E1DCD2;
+    --sage:#7E9C88; --sage-soft:#DCE6DE; --clay:#C68A6A; --clay-soft:#F1DFD4;
+    --serif:"Lora", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg); color:var(--ink); font:17px/1.65 var(--sans); -webkit-font-smoothing:antialiased}
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1120px; margin-inline:auto; padding-inline:max(20px, env(safe-area-inset-left,0px))}
+  h1,h2,h3{font-family:var(--serif); font-weight:400; letter-spacing:-.015em; text-wrap:balance}
+  .ey{font:600 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--sage)}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:999px; font:600 15px/1 var(--sans); border:0; cursor:pointer; transition:background .2s}
+  .btn.p{background:var(--ink); color:var(--bg)} .btn.p:hover{background:#34433A}
+  .btn.s{background:transparent; border:1.5px solid var(--ink); color:var(--ink)}
+  .btn:focus-visible, input:focus-visible, button:focus-visible{outline:2px solid var(--clay); outline-offset:3px}
+
+  .nav{display:flex; align-items:center; gap:28px; height:84px}
+  .logo{font:400 21px/1 var(--serif)} .logo i{color:var(--sage)}
+  .nav .sp{flex:1} .nav a.l{font:500 14px/1 var(--sans); color:var(--muted)}
+
+  .hero{padding-block:40px 90px}
+  .hero .in{display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center}
+  .hero h1{font-size:clamp(44px,6vw,78px); line-height:1.04}
+  .hero h1 i{color:var(--clay)}
+  .hero p{color:var(--muted); font-size:19px; max-width:42ch; margin-top:22px}
+  .hero .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+  .meta{display:flex; gap:28px; margin-top:40px; flex-wrap:wrap; color:var(--muted); font-size:14px}
+  .meta b{display:block; font:400 28px/1.1 var(--serif); color:var(--ink)}
+
+  .art{position:relative; aspect-ratio:1; max-width:460px; justify-self:end; width:100%}
+  .blob{position:absolute; border-radius:46% 54% 60% 40% / 45% 40% 60% 55%}
+  .b1{inset:6% 4% 10% 8%; background:var(--sage-soft)}
+  .b2{width:46%; height:46%; right:4%; top:6%; background:var(--clay-soft); border-radius:60% 40% 45% 55% / 50% 55% 45% 50%}
+  .b3{width:34%; height:34%; left:6%; bottom:6%; background:var(--sage); opacity:.55; border-radius:50%}
+  .quote{position:absolute; left:14%; right:12%; top:34%; font:italic 400 clamp(22px,2.6vw,30px)/1.3 var(--serif); color:var(--ink)}
+  .quote span{display:block; font:500 13px/1.4 var(--sans); font-style:normal; color:var(--muted); margin-top:14px; letter-spacing:.02em}
+
+  section{padding-block:clamp(64px,8vw,100px)}
+  .head{max-width:60ch; margin-bottom:40px}
+  .head h2{font-size:clamp(34px,4.4vw,52px); line-height:1.08; margin-top:14px}
+  .head p{color:var(--muted); margin-top:14px}
+
+  .req{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .r{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px 24px}
+  .r .dot{width:14px; height:14px; border-radius:50%; background:var(--clay); display:block; margin-bottom:18px}
+  .r:nth-child(3n+2) .dot{background:var(--sage)} .r:nth-child(3n) .dot{background:#B7A88E}
+  .r h3{font-size:24px}
+  .r p{color:var(--muted); font-size:15px; margin-top:8px}
+
+  .check{background:var(--card); border-block:1px solid var(--line)}
+  .check .in{display:grid; grid-template-columns:.9fr 1.1fr; gap:50px; align-items:start}
+  .q{display:grid; gap:10px}
+  .q label{display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border:1.5px solid var(--line); border-radius:18px; cursor:pointer; background:var(--bg); transition:border-color .2s}
+  .q input{position:absolute; opacity:0}
+  .q .box{flex:none; width:22px; height:22px; border-radius:7px; border:2px solid #AEB6B0; margin-top:2px}
+  .q input:checked + .box{background:var(--sage); border-color:var(--sage); box-shadow:inset 0 0 0 4px var(--bg)}
+  .q input:focus-visible + .box{outline:2px solid var(--clay); outline-offset:2px}
+  .q label:has(input:checked){border-color:var(--sage)}
+  .res{margin-top:18px; padding:20px 22px; border-radius:18px; background:var(--sage-soft); font-size:16px; min-height:64px}
+  .res b{font-family:var(--serif); font-weight:500; font-size:20px; display:block; margin-bottom:4px}
+
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:30px}
+  .st .n{font:italic 400 56px/1 var(--serif); color:var(--clay)}
+  .st h3{font-size:24px; margin-top:12px}
+  .st p{color:var(--muted); font-size:15px; margin-top:8px}
+
+  .fmt{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .f{border-radius:26px; padding:32px 30px; display:flex; flex-direction:column; gap:12px}
+  .f.on{background:var(--ink); color:var(--bg)} .f.off{background:var(--clay-soft)}
+  .f h3{font-size:30px}
+  .f .pr{font:400 44px/1 var(--serif)} .f .pr small{font:500 15px/1 var(--sans); opacity:.7}
+  .f ul{list-style:none; display:grid; gap:8px; font-size:15px; opacity:.9}
+  .f li::before{content:"— "; opacity:.6}
+
+  .faq details{border-bottom:1px solid var(--line); padding-block:20px}
+  .faq summary{cursor:pointer; list-style:none; font:400 22px/1.35 var(--serif); display:flex; justify-content:space-between; gap:20px}
+  .faq summary::after{content:"+"; font:400 26px/1 var(--sans); color:var(--sage)}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted); margin-top:10px; max-width:68ch}
+
+  .book{background:var(--sage-soft); border-radius:32px; padding:clamp(30px,5vw,60px); display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center}
+  .book h2{font-size:clamp(34px,4.4vw,50px); line-height:1.08}
+  form{display:grid; gap:12px}
+  input[type=text], input[type=tel]{width:100%; background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:16px 18px; font:500 16px/1 var(--sans); color:var(--ink)}
+  .ok{min-height:1.4em; color:var(--ink); font-weight:600}
+  .care{font-size:14px; color:var(--muted); margin-top:28px; max-width:70ch}
+
+  footer{padding-block:36px; color:var(--muted); font-size:14px; border-top:1px solid var(--line)}
+  footer .in{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+
+  @media (max-width:900px){ .hero .in, .check .in, .book{grid-template-columns:1fr} .art{justify-self:start; max-width:380px} .req{grid-template-columns:1fr 1fr} .steps{grid-template-columns:1fr} .fmt{grid-template-columns:1fr} .nav a.l{display:none} }
+  @media (max-width:520px){ .req{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important} html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap nav">
+  <a class="logo" href="#">Мира <i>Ланская</i></a><span class="sp"></span>
+  <a class="l" href="#req">С чем работаю</a><a class="l" href="#fmt">Формат и цены</a><a class="l" href="#faq">Вопросы</a>
+  <a class="btn p" href="#book" style="padding:12px 20px">Записаться</a>
+</div>
+
+<section class="hero"><div class="wrap in">
+  <div>
+    <span class="ey">Психолог · онлайн и очно</span>
+    <h1 style="margin-top:18px">Разобраться в себе можно <i>спокойно</i></h1>
+    <p>Помогаю взрослым справляться с тревогой, выгоранием и сложностями в отношениях. Без оценок и спешки — в вашем темпе.</p>
+    <div class="cta"><a class="btn p" href="#book">Записаться на первую встречу</a><a class="btn s" href="#check">Мне это нужно?</a></div>
+    <div class="meta"><div><b>50 минут</b>длится встреча</div><div><b>Онлайн</b>из любого города</div><div><b>Конфиденциально</b>всегда</div></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <p class="quote">«Не нужно быть в кризисе, чтобы прийти к психологу. Достаточно хотеть жить спокойнее.»<span>— из первой встречи</span></p>
+  </div>
+</div></section>
+
+<section id="req"><div class="wrap">
+  <div class="head"><span class="ey">С чем работаю</span><h2>С чем приходят чаще всего</h2></div>
+  <div class="req">
+    <div class="r"><span class="dot"></span><h3>Тревога</h3><p>Постоянное напряжение, мысли, которые не отпускают, трудно расслабиться.</p></div>
+    <div class="r"><span class="dot"></span><h3>Выгорание</h3><p>Нет сил на работу и на себя, раздражает то, что раньше радовало.</p></div>
+    <div class="r"><span class="dot"></span><h3>Отношения</h3><p>Повторяющиеся конфликты, сложно говорить о своих чувствах.</p></div>
+    <div class="r"><span class="dot"></span><h3>Самооценка</h3><p>Внутренний критик, сравнение с другими, страх ошибиться.</p></div>
+    <div class="r"><span class="dot"></span><h3>Перемены</h3><p>Переезд, расставание, новая работа — когда почва уходит из-под ног.</p></div>
+    <div class="r"><span class="dot"></span><h3>Поиск себя</h3><p>Непонятно, чего хочется на самом деле и куда двигаться дальше.</p></div>
+  </div>
+</div></section>
+
+<section class="check" id="check"><div class="wrap in">
+  <div class="head" style="margin:0"><span class="ey">Небольшая самопроверка</span><h2>Узнаёте себя?</h2><p>Отметьте то, что про вас. Это не тест и не диагноз — просто способ прислушаться к себе.</p></div>
+  <div>
+    <div class="q">
+      <label><input type="checkbox"><span class="box"></span>Последние недели я часто чувствую усталость, даже после отдыха</label>
+      <label><input type="checkbox"><span class="box"></span>Мне трудно перестать прокручивать мысли перед сном</label>
+      <label><input type="checkbox"><span class="box"></span>Я часто откладываю свои желания ради других</label>
+      <label><input type="checkbox"><span class="box"></span>Хочется поговорить с кем-то, кто не будет оценивать</label>
+    </div>
+    <div class="res" id="res" role="status" aria-live="polite"><b>Отметьте пункты</b>Ответ появится здесь.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><span class="ey">Как проходит работа</span><h2>Три шага, без спешки</h2></div>
+  <div class="steps">
+    <div class="st"><span class="n">1</span><h3>Знакомство</h3><p>На первой встрече рассказываете, что беспокоит. Вместе формулируем запрос.</p></div>
+    <div class="st"><span class="n">2</span><h3>Регулярные встречи</h3><p>Обычно раз в неделю. Разбираемся в причинах и пробуем новые способы реагировать.</p></div>
+    <div class="st"><span class="n">3</span><h3>Опора на себя</h3><p>Постепенно у вас появляются инструменты, которыми можно пользоваться самостоятельно.</p></div>
+  </div>
+</div></section>
+
+<section id="fmt" style="padding-top:0"><div class="wrap">
+  <div class="head"><span class="ey">Формат и цены</span><h2>Как удобнее вам</h2></div>
+  <div class="fmt">
+    <div class="f on"><h3>Онлайн</h3><div class="pr">3 500 ₽ <small>/ 50 минут</small></div><ul><li>Видеосвязь в удобном для вас приложении</li><li>Из любого города и страны</li><li>Можно без камеры, если так спокойнее</li></ul></div>
+    <div class="f off"><h3>Очно</h3><div class="pr">4 000 ₽ <small>/ 50 минут</small></div><ul><li>Тихий кабинет в центре города</li><li>Встречи в будни с 10:00 до 20:00</li><li>Чай и плед — по желанию</li></ul></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <div class="head"><span class="ey">Вопросы</span><h2>Частые вопросы</h2></div>
+  <details open><summary>Это конфиденциально?</summary><p>Да. Всё, о чём вы говорите на встрече, остаётся между нами. Исключения бывают только при угрозе жизни — об этом расскажу на первой встрече.</p></details>
+  <details><summary>Сколько встреч понадобится?</summary><p>Зависит от запроса. Иногда хватает 5–7 встреч, иногда работа длится дольше. Решаем вместе и в любой момент можно остановиться.</p></details>
+  <details><summary>Что если мне не подойдёт?</summary><p>Это нормально. Скажите об этом прямо — помогу подобрать другого специалиста.</p></details>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap">
+  <div class="book">
+    <div><span class="ey">Первая встреча</span><h2 style="margin-top:14px">Напишите, когда будете готовы</h2><p style="color:var(--muted); margin-top:14px">Отвечу в течение дня и предложу время.</p></div>
+    <form id="f" novalidate>
+      <input type="text" placeholder="Как к вам обращаться" autocomplete="name" aria-label="Имя">
+      <input type="tel" id="tel" placeholder="Телефон или Telegram" aria-label="Телефон или Telegram">
+      <button class="btn p" type="submit" style="justify-content:center">Записаться</button>
+      <div class="ok" id="ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <p class="care">Если вам прямо сейчас очень тяжело или есть угроза жизни, не ждите записи: позвоните 112.</p>
+</div></section>
+
+<footer><div class="wrap in"><span class="logo">Мира <i>Ланская</i></span><span>Концепт-проект лендинга · специалист и данные вымышлены</span></div></footer>
+
+<script>
+(function(){
+  var res=document.getElementById('res'), boxes=document.querySelectorAll('.q input');
+  function upd(){
+    var n=[].filter.call(boxes,function(b){return b.checked}).length;
+    var t= n===0 ? ['Отметьте пункты','Ответ появится здесь.']
+         : n<=2 ? ['Похоже, вам стоит уделить себе внимание','Иногда одной встречи хватает, чтобы стало понятнее, что происходит.']
+         : ['Возможно, сейчас вам непросто','Разговор со специалистом может помочь разобраться и найти опору. Вы можете начать с одной встречи.'];
+    res.innerHTML='<b>'+t[0]+'</b>'+t[1];
+  }
+  boxes.forEach(function(b){ b.addEventListener('change',upd); });
+  document.getElementById('f').addEventListener('submit',function(e){ e.preventDefault(); var ok=document.getElementById('ok'), v=document.getElementById('tel').value.trim(); ok.textContent = v.length<5 ? 'Укажите телефон или Telegram' : 'Это демо-форма концепта: заявка никуда не отправляется.'; });
+})();
+</script>
+</body>
+</html>
+
